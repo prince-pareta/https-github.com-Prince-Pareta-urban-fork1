@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URBAN FORK | Modern Bistro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+<style>
+    /* --- THEME VARIABLES --- */
+    :root {
+        --primary: #FF5722;
+        --primary-hover: #E64A19;
+        --bg-body: #F4F7F6;
+        --bg-card: #FFFFFF;
+        --text-main: #2D3436;
+        --text-light: #636E72;
+        --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        --radius: 16px;
+    }
+
+    body.dark-mode {
+        --bg-body: #121212;
+        --bg-card: #1E1E1E;
+        --text-main: #DFE6E9;
+        --text-light: #B2BEC3;
+        --shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; }
+    body { background-color: var(--bg-body); color: var(--text-main); padding-bottom: 80px; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* --- HEADER --- */
+    header { background: var(--bg-card); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: 800; color: var(--text-main); letter-spacing: -1px; }
+    .logo span { color: var(--primary); }
+    
+    .nav-icons i { font-size: 20px; margin-left: 20px; cursor: pointer; color: var(--text-main); position: relative; }
+    .cart-count { position: absolute; top: -8px; right: -10px; background: var(--primary); color: white; font-size: 10px; padding: 3px 6px; border-radius: 50%; font-weight: bold; }
+
+    /* --- HERO --- */
+    .hero { margin-top: 20px; border-radius: var(--radius); overflow: hidden; position: relative; height: 300px; display: flex; align-items: center; }
+    .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80') center/cover; filter: brightness(0.6); transition: transform 5s; }
+    .hero:hover .hero-bg { transform: scale(1.05); }
+    .hero-content { position: relative; z-index: 2; padding: 40px; color: white; max-width: 600px; }
+    .hero h1 { font-size: 3rem; line-height: 1.1; margin-bottom: 10px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    .btn-main { background: var(--primary); color: white; padding: 12px 30px; border-radius: 50px; font-weight: 600; display: inline-block; margin-top: 15px; box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4); }
+    .btn-main:hover { background: var(--primary-hover); transform: translateY(-3px); }
+
+    /* --- CATEGORIES --- */
+    .section-title { font-size: 24px; font-weight: 700; margin: 40px 0 20px; display: flex; justify-content: space-between; align-items: center; }
+    .cat-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    
+    .cat-card { min-width: 100px; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+    .cat-img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid transparent; background: var(--bg-card); padding: 3px; box-shadow: var(--shadow); }
+    .cat-card:hover .cat-img { border-color: var(--primary); transform: rotate(5deg); }
+    .cat-name { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--text-main); }
+
+    /* --- PRODUCT GRID --- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; }
+    @media(min-width: 768px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .card { background: var(--bg-card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); position: relative; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column; cursor: pointer;}
+    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+    
+    .card-img-box { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; position: relative; }
+    .card-img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+    .card:hover .card-img-box img { transform: scale(1.1); }
+    
+    .veg-badge { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; font-size: 10px; font-weight: 800; display: flex; align-items: center; gap: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .green { background: #00b894; } .red { background: #d63031; }
+
+    .card-info { padding: 15px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-desc { font-size: 12px; color: var(--text-light); margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+    
+    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .price { font-size: 18px; font-weight: 800; color: var(--text-main); }
+    .add-btn { background: var(--bg-body); color: var(--primary); border: 2px solid var(--primary); padding: 5px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+    .add-btn:hover { background: var(--primary); color: white; }
+
+    /* --- FOOTER & NAV --- */
+    footer { background: #2d3436; color: white; padding: 40px 0; margin-top: 50px; text-align: center; }
+    .bottom-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text-main); width: 90%; max-width: 400px; padding: 15px 30px; border-radius: 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 900; backdrop-filter: blur(10px); }
+    .nav-item { color: rgba(255,255,255,0.6); font-size: 22px; position: relative; }
+    .nav-item.active { color: var(--primary); transform: scale(1.2); }
+    .nav-item.active::after { content: ''; position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; background: var(--primary); border-radius: 50%; }
+
+    /* --- POPUP MODAL --- */
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 2000; display: none; justify-content: center; align-items: flex-end; backdrop-filter: blur(5px); }
+    @media(min-width: 768px) { .overlay { align-items: center; } }
+    
+    .popup { background: var(--bg-card); width: 100%; max-width: 450px; padding: 25px; border-radius: 25px 25px 0 0; animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1); max-height: 90vh; overflow-y: auto; }
+    @media(min-width: 768px) { .popup { border-radius: 25px; } }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .pop-header { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+    .pop-img { width: 100px; height: 100px; border-radius: 15px; object-fit: cover; }
+    .pref-group { margin-top: 20px; }
+    .pref-title { font-weight: 700; margin-bottom: 10px; font-size: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { padding: 8px 16px; border: 1px solid #ddd; border-radius: 20px; font-size: 13px; cursor: pointer; background: transparent; color: var(--text-main); }
+    .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+    .action-row { display: flex; gap: 15px; margin-top: 30px; align-items: center; }
+    .qty-box { display: flex; align-items: center; gap: 10px; background: var(--bg-body); padding: 5px 15px; border-radius: 30px; }
+    .qty-btn { font-size: 20px; cursor: pointer; user-select: none; width: 20px; text-align: center; }
+    .add-cart-btn { flex-grow: 1; background: var(--text-main); color: white; padding: 15px; border-radius: 15px; border: none; font-weight: 700; cursor: pointer; }
+    
+    /* --- CART SIDEBAR --- */
+    .cart-sidebar { position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100%; background: var(--bg-card); z-index: 2500; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: -10px 0 30px rgba(0,0,0,0.2); padding: 20px; display: flex; flex-direction: column; }
+    .cart-sidebar.open { right: 0; }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .cart-items { flex-grow: 1; overflow-y: auto; }
+    .cart-item { display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #eee; }
+    .checkout-btn { background: #25D366; color: white; width: 100%; padding: 15px; border-radius: 15px; border: none; font-weight: 700; margin-top: 20px; cursor: pointer; display: flex; justify-content: center; gap: 10px; align-items: center; font-size: 16px; }
+
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <a href="index.html" class="logo">URBAN <span>FORK.</span></a>
+            <div class="nav-icons">
+                <i class="fas fa-moon" id="themeToggle"></i>
+                <i class="fas fa-shopping-basket" onclick="toggleCart()">
+                    <span class="cart-count" id="cartBadge">0</span>
+                </i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1>Next Level<br>Food Experience</h1>
+                <p>Gourmet burgers, artisan pizzas & exotic shakes.</p>
+                <a href="menu.html" class="btn-main">View Full Menu</a>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <span>What's on your mind?</span>
+        </div>
+        <div class="cat-scroll">
+            <a href="menu.html?cat=Burger" class="cat-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200" class="cat-img">
+                <span class="cat-name">Burgers</span>
+            </a>
+            <a href="menu.html?cat=Pizza" class="cat-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200" class="cat-img">
+                <span class="cat-name">Pizza</span>
+            </a>
+            <a href="menu.html?cat=Asian" class="cat-card">
+                <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=200" class="cat-img">
+                <span class="cat-name">Asian</span>
+            </a>
+            <a href="menu.html?cat=Dessert" class="cat-card">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200" class="cat-img">
+                <span class="cat-name">Dessert</span>
+            </a>
+            <a href="menu.html?cat=Drinks" class="cat-card">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=200" class="cat-img">
+                <span class="cat-name">Drinks</span>
+            </a>
+        </div>
+
+        <div class="section-title">
+            <span>Trending Now 🔥</span>
+            <a href="menu.html" style="font-size:14px; color:var(--primary);">See All</a>
+        </div>
+        
+        <div class="grid" id="bestSellerGrid">
+            <!-- Content will be loaded from DB -->
+            <p style="color:#aaa; font-size:12px;">Loading delicious items...</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <h3>URBAN FORK.</h3>
+            <p>Taste the urban vibe.</p>
+        </div>
+    </footer>
+
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-item active"><i class="fas fa-home"></i></a>
+        <a href="menu.html" class="nav-item"><i class="fas fa-utensils"></i></a>
+        <a href="#" class="nav-item" onclick="toggleCart()"><i class="fas fa-shopping-bag"></i></a>
+    </div>
+
+    <div class="overlay" id="productPopup">
+        <div class="popup">
+            <div style="text-align:right;"><i class="fas fa-times" onclick="closePopup()" style="font-size:20px; cursor:pointer;"></i></div>
+            <div class="pop-header">
+                <img id="popImg" src="" class="pop-img">
+                <div>
+                    <h2 id="popTitle" style="font-size:18px;"></h2>
+                    <h3 id="popPrice" style="color:var(--primary); margin-top:5px;"></h3>
+                    <div id="popVeg" style="margin-top:5px;"></div>
+                </div>
+            </div>
+            <p id="popDesc" style="font-size:13px; color:var(--text-light); line-height:1.5;"></p>
+            
+            <div class="pref-group">
+                <div class="pref-title">Select Preference</div>
+                <div class="chips" id="popOptions"></div>
+            </div>
+
+            <div class="action-row">
+                <div class="qty-box">
+                    <div class="qty-btn" onclick="updateQty(-1)">-</div>
+                    <span style="font-weight:bold;" id="popQty">1</span>
+                    <div class="qty-btn" onclick="updateQty(1)">+</div>
+                </div>
+                <button class="add-cart-btn" onclick="addToCart()">Add to Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <i class="fas fa-times" onclick="toggleCart()" style="font-size:24px; cursor:pointer;"></i>
+        </div>
+        <div class="cart-items" id="cartList"></div>
+        <div style="border-top:1px solid #eee; padding-top:15px;">
+            <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:bold; margin-bottom:10px;">
+                <span>Total</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkoutWA()">
+                <i class="fab fa-whatsapp"></i> Checkout on WhatsApp
+            </button>
+        </div>
+    </div>
+
+<script>
+    // --- API Configuration ---
+    const API_URL = '/.netlify/functions/api';
+    let products = [];
+
+    // --- FETCH DATA ---
+    async function loadTrending() {
+        try {
+            const res = await fetch(API_URL);
+            const allProducts = await res.json();
+            products = allProducts; // Save globally for popup
+            
+            // Filter popular items (Or take first 4 if popular is not set)
+            const trending = allProducts.filter(p => p.is_popular).slice(0, 8);
+            
+            const grid = document.getElementById('bestSellerGrid');
+            grid.innerHTML = "";
+            
+            if(trending.length === 0) {
+                 grid.innerHTML = "<p>Check out our Menu page for items!</p>";
+            }
+
+            trending.forEach(p => {
+                grid.innerHTML += createCard(p);
+            });
+        } catch (error) {
+            console.error(error);
+            document.getElementById('bestSellerGrid').innerHTML = "<p>Could not load menu.</p>";
+        }
+    }
+
+    function createCard(p) {
+        // Fallbacks for DB fields
+        const img = p.image_url || 'https://placehold.co/400';
+        return `
+            <div class="card" onclick="openProduct(${p.id})">
+                <div class="card-img-box">
+                    <img src="${img}" alt="${p.name}" onerror="this.src='https://placehold.co/400'">
+                    <div class="veg-badge">
+                        <div class="dot ${p.is_veg ? 'green' : 'red'}"></div> ${p.is_veg ? 'VEG' : 'NV'}
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div>
+                        <div class="card-title">${p.name}</div>
+                        <div class="card-desc">${p.description}</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="price">₹${p.price}</div>
+                        <div class="add-btn">ADD +</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- POPUP LOGIC ---
+    let currentId = null;
+    let qty = 1;
+    let selectedOpt = "";
+
+    function openProduct(id) {
+        const p = products.find(x => x.id === id);
+        currentId = id;
+        qty = 1;
+        document.getElementById('popQty').innerText = qty;
+        
+        document.getElementById('popImg').src = p.image_url;
+        document.getElementById('popTitle').innerText = p.name;
+        document.getElementById('popPrice').innerText = `₹${p.price}`;
+        document.getElementById('popDesc').innerText = p.description;
+        document.getElementById('popVeg').innerHTML = `<span style="color:${p.is_veg?'#00b894':'#d63031'}; font-weight:bold; font-size:12px;">${p.is_veg?'VEGETARIAN':'NON-VEGETARIAN'}</span>`;
+
+        const optsDiv = document.getElementById('popOptions');
+        optsDiv.innerHTML = "";
+        
+        // Handle Options
+        const opts = p.options || ["Standard"];
+        selectedOpt = opts[0];
+        opts.forEach((opt, i) => {
+            optsDiv.innerHTML += `<button class="chip ${i===0?'active':''}" onclick="setOpt(this, '${opt}')">${opt}</button>`;
+        });
+
+        document.getElementById('productPopup').style.display = 'flex';
+    }
+
+    function setOpt(el, opt) {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        selectedOpt = opt;
+    }
+
+    function updateQty(n) {
+        if(qty + n > 0) {
+            qty += n;
+            document.getElementById('popQty').innerText = qty;
+        }
+    }
+
+    function closePopup() { document.getElementById('productPopup').style.display = 'none'; }
+
+    // --- CART LOGIC (LOCALSTORAGE) ---
+    function getCart() { return JSON.parse(localStorage.getItem('urbanCart')) || []; }
+    function saveCart(c) { localStorage.setItem('urbanCart', JSON.stringify(c)); updateCartUI(); }
+
+    function addToCart() {
+        const p = products.find(x => x.id === currentId);
+        let cart = getCart();
+        const existing = cart.find(i => i.id === p.id && i.opt === selectedOpt);
+        
+        if(existing) existing.qty += qty;
+        else cart.push({ id: p.id, name: p.name, price: p.price, qty: qty, opt: selectedOpt });
+        
+        saveCart(cart);
+        closePopup();
+        toggleCart();
+    }
+
+    function toggleCart() {
+        document.getElementById('cartSidebar').classList.toggle('open');
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const cart = getCart();
+        document.getElementById('cartBadge').innerText = cart.reduce((a,b)=>a+b.qty, 0);
+        
+        const list = document.getElementById('cartList');
+        list.innerHTML = "";
+        let total = 0;
+
+        if(cart.length === 0) list.innerHTML = "<p style='text-align:center; margin-top:50px; color:#999'>Your cart is empty.</p>";
+
+        cart.forEach((item, idx) => {
+            total += item.price * item.qty;
+            list.innerHTML += `
+                <div class="cart-item">
+                    <div>
+                        <div style="font-weight:700">${item.name}</div>
+                        <div style="font-size:12px; color:#777">${item.opt} | Qty: ${item.qty}</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div style="font-weight:bold">₹${item.price * item.qty}</div>
+                        <div style="color:red; font-size:12px; cursor:pointer" onclick="removeCart(${idx})">Remove</div>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('cartTotal').innerText = `₹${total}`;
+    }
+
+    function removeCart(idx) {
+        let cart = getCart();
+        cart.splice(idx, 1);
+        saveCart(cart);
+    }
+
+    function checkoutWA() {
+        const cart = getCart();
+        if(cart.length === 0) return alert("Empty Cart!");
+        let msg = "Hi Urban Fork, I want to order:%0A";
+        let total = 0;
+        cart.forEach(i => {
+            msg += `- ${i.name} (${i.opt}) x ${i.qty} = ${i.price*i.qty}%0A`;
+            total += i.price*i.qty;
+        });
+        msg += `%0A*Total: ₹${total}*`;
+        window.open(`https://wa.me/916377390984?text=${msg}`, '_blank');
+    }
+
+    // --- DARK MODE ---
+    document.getElementById('themeToggle').addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+    });
+
+    // Init
+    loadTrending();
+    updateCartUI();
+
+</script>
+</body>
+</html>

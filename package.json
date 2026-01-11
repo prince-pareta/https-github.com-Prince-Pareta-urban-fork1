@@ -1,0 +1,11 @@
+{
+  "name": "urban-fork",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'Build success'"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.6.0"
+  }
+}
